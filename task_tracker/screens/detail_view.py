@@ -1,10 +1,16 @@
+"""Detail View screen - shows full task info and actions."""
 from textual.screen import Screen
 from textual.widgets import Static, Button
-from textual.events import Click
+from textual.binding import Binding
 from textual.reactive import reactive
 import db
 
 class DetailView(Screen):
+    """Task detail view with action buttons."""
+    BINDINGS = [
+        Binding("escape", "go_back", "Back"),
+    ]
+    
     task_id = reactive(None)
     task = reactive(None)
     
@@ -32,9 +38,15 @@ class DetailView(Screen):
             yield Button("Back", id="btn-back")
 
     def on_mount(self):
+        """Load task data on mount."""
+        self.load_task()
+
+    def on_screen_resume(self):
+        """Re-read task when screen gets focus back."""
         self.load_task()
         
     def load_task(self):
+        """Load task from DB."""
         self.task = db.get_task_by_id(self.task_id)
         if self.task:
             self.update_display()
@@ -42,6 +54,7 @@ class DetailView(Screen):
             self.start_timer()
 
     def update_display(self):
+        """Update the display widgets."""
         task = self.task
         
         self.query_one("#detail-description", Static).update(
@@ -68,49 +81,23 @@ class DetailView(Screen):
         
         elapsed = db.get_elapsed_time(task)
         time_str = db.format_time(elapsed)
-        self.query_one("#detail-time", Static).update(f"Time Tracked: {time_str}")
+        self.query_one("#detail-time", Static).update(f"Time: {time_str}")
 
     def update_buttons(self):
+        """Show/hide buttons based on task status."""
         task = self.task
         status = task["status"]
         
-        btn_start = self.query_one("#btn-start", Button)
-        btn_pause = self.query_one("#btn-pause", Button)
-        btn_done = self.query_one("#btn-done", Button)
-        btn_archive = self.query_one("#btn-archive", Button)
-        btn_unarchive = self.query_one("#btn-unarchive", Button)
-        btn_edit = self.query_one("#btn-edit", Button)
-        
-        if status == "archived":
-            btn_start.display = False
-            btn_pause.display = False
-            btn_done.display = False
-            btn_archive.display = False
-            btn_unarchive.display = True
-            btn_edit.display = True
-        elif status == "done":
-            btn_start.display = False
-            btn_pause.display = False
-            btn_done.display = False
-            btn_archive.display = True
-            btn_unarchive.display = False
-            btn_edit.display = True
-        elif status == "in_progress":
-            btn_start.display = False
-            btn_pause.display = True
-            btn_done.display = True
-            btn_archive.display = False
-            btn_unarchive.display = False
-            btn_edit.display = True
-        else:
-            btn_start.display = True
-            btn_pause.display = False
-            btn_done.display = True
-            btn_archive.display = False
-            btn_unarchive.display = False
-            btn_edit.display = True
+        self.query_one("#btn-start", Button).display = status == "todo"
+        self.query_one("#btn-pause", Button).display = status == "in_progress"
+        self.query_one("#btn-done", Button).display = status in ("todo", "in_progress")
+        self.query_one("#btn-archive", Button).display = status == "done"
+        self.query_one("#btn-unarchive", Button).display = status == "archived"
+        self.query_one("#btn-edit", Button).display = True
+        self.query_one("#btn-back", Button).display = True
 
     def start_timer(self):
+        """Start/stop live timer for in_progress tasks."""
         if self.timer:
             self.timer.stop()
         
@@ -120,11 +107,13 @@ class DetailView(Screen):
             self.timer = None
 
     def tick_timer(self):
+        """Update time display for running task."""
         if self.task and self.task["status"] == "in_progress":
             self.task = db.get_task_by_id(self.task_id)
             self.update_display()
 
     def on_button_pressed(self, event: Button.Pressed):
+        """Handle button clicks."""
         button_id = event.button.id
         
         if button_id == "btn-back":
@@ -155,13 +144,9 @@ class DetailView(Screen):
         self.update_buttons()
         self.start_timer()
         
-        try:
-            from screens.list_view import ListView
-            list_screen = self.app.screen_stack[0]
-            if isinstance(list_screen, ListView):
-                list_screen.refresh_tasks()
-        except:
-            pass
+        app = self.app
+        if hasattr(app, "refresh_list"):
+            app.refresh_list()
 
-    def key_escape(self):
+    def action_go_back(self):
         self.app.pop_screen()
