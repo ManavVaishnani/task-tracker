@@ -1,4 +1,4 @@
-/* Modern Dark Theme - Industry Standard TUI */
+/* Modern Dark Theme - Valid Textual CSS */
 
 Screen {
     background: #0d1117;
@@ -60,80 +60,52 @@ DetailView {
 
 .button-row Button {
     min-width: 18;
-    background: #21262d;
-    color: #c9d1d9;
-    border: solid #30363d;
-}
-
-.button-row Button:hover {
-    background: #30363d;
+    margin: 0 1;
 }
 
 .button-row Button#btn-start {
     background: #238636;
-    color: #ffffff;
-    border: none;
 }
 
 .button-row Button#btn-pause {
     background: #9e6a03;
-    color: #ffffff;
-    border: none;
 }
 
 .button-row Button#btn-done {
     background: #58a6ff;
-    color: #ffffff;
-    border: none;
 }
 
 .button-row Button#btn-archive {
     background: #6e7681;
-    color: #ffffff;
-    border: none;
-}
-
-.button-row Button#btn-back {
-    background: #21262d;
-    color: #c9d1d9;
-    border: solid #30363d;
 }
 
 /* Task Form Modal */
 TaskForm {
-    layout: vertical;
     align: center middle;
     background: rgba(0, 0, 0, 0.8);
 }
 
-#form-header-deco {
-    color: #58a6ff;
-    text-align: center;
-    margin-bottom: 1;
+#form-container {
+    width: 60;
+    height: auto;
+    background: #161b22;
+    border: solid #30363d;
+    padding: 2;
 }
 
 #form-title {
     text-align: center;
     text-style: bold;
     color: #ffffff;
-    background: #21262d;
+    background: #238636;
     padding: 1 2;
-    margin: 0 20;
+    margin-bottom: 1;
 }
 
-#form-footer-deco {
-    color: #58a6ff;
+#form-divider {
+    color: #8b949e;
     text-align: center;
-    margin-top: 1;
     margin-bottom: 2;
-}
-
-#form-container {
-    width: 60;
-    height: auto;
-    border: solid #30363d;
-    padding: 2 3;
-    background: #161b22;
 }
 
 #label-desc, #label-link {
@@ -144,7 +116,7 @@ TaskForm {
 TextArea {
     width: 100%;
     height: 4;
-    margin: 0 0 2 0;
+    margin-bottom: 2;
     background: #0d1117;
     border: solid #30363d;
 }
@@ -153,87 +125,45 @@ TextArea:focus {
     border: solid #58a6ff;
 }
 
-TextArea > .--text-area {
-    background: #0d1117;
-    color: #ffffff;
-}
-
-TextArea > .--text-area-content {
-    color: #ffffff;
-}
-
-#row-priority {
-    layout: horizontal;
+#form-row-select {
     height: auto;
-    margin: 1 0;
-}
-
-#row-priority #label-priority {
-    width: 12;
-    color: #8b949e;
-}
-
-#row-priority #select-priority {
-    width: 20;
-}
-
-#row-status {
     layout: horizontal;
-    height: auto;
-    margin: 1 0;
+    margin: 2 0;
 }
 
-#row-status #label-status {
-    width: 12;
+#form-row-select > Vertical {
+    width: 1fr;
+    margin: 0 1;
+}
+
+Vertical > Static {
     color: #8b949e;
-}
-
-#row-status #select-status {
-    width: 20;
+    margin-bottom: 1;
 }
 
 Select {
     background: #0d1117;
-    color: #c9d1d9;
     border: solid #30363d;
+    width: 100%;
 }
 
 #form-error {
     color: #f85149;
-    width: 100%;
-    padding: 1;
     text-align: center;
+    margin: 1 0;
 }
 
-#button-row {
+#form-buttons {
     layout: horizontal;
-    width: 100%;
-    height: auto;
     align: center middle;
-    margin-top: 2;
+    height: auto;
+    margin-top: 3;
 }
 
-#button-row Button {
+#form-buttons Button {
+    min-width: 15;
+    margin: 0 2;
     padding: 1 3;
-}
-
-#button-row Button#btn-save {
-    background: #238636;
-    color: #ffffff;
-}
-
-#button-row Button#btn-save:hover {
-    background: #2ea043;
-}
-
-#button-row Button#btn-cancel {
-    background: #21262d;
-    color: #c9d1d9;
-    border: solid #30363d;
-}
-
-#button-row Button#btn-cancel:hover {
-    background: #30363d;
 }
 
 /* Footer */
@@ -252,7 +182,6 @@ ConfirmDialog {
 
 #confirm-message {
     color: #ffffff;
-    width: 100%;
     text-align: center;
     padding: 2;
     text-style: bold;
@@ -263,22 +192,10 @@ ConfirmDialog {
 
 #confirm-buttons {
     layout: horizontal;
-    width: 100%;
     align: center middle;
 }
 
 #confirm-buttons Button {
     min-width: 12;
-    padding: 1 4;
-}
-
-#confirm-buttons Button#yes {
-    background: #f85149;
-    color: #ffffff;
-}
-
-#confirm-buttons Button#no {
-    background: #21262d;
-    color: #c9d1d9;
-    border: solid #30363d;
+    margin: 0 1;
 }

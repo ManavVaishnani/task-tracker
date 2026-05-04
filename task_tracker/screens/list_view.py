@@ -140,7 +140,7 @@ class ListView(Screen):
             self.refresh_tasks()
 
     def on_data_table_row_selected(self, event: DataTable.RowSelected):
-        key = getattr(event.cursor_row_key, "value", event.cursor_row_key)
+        key = getattr(event.row_key, "value", event.row_key)
         if key:
             self.selected_task_id = int(key)
 

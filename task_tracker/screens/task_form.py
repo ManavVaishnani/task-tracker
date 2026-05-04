@@ -1,7 +1,8 @@
-"""Task Form modal - add/edit tasks with TextArea and modern layout."""
+"""Task Form modal - modern Textual design."""
 
 import db
 from textual.binding import Binding
+from textual.containers import Container, Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, TextArea, Label, Select, Static
 
@@ -19,7 +20,7 @@ STATUS_OPTIONS = [
 
 
 class TaskForm(ModalScreen):
-    """Add/Edit task modal with form inputs."""
+    """Add/Edit task modal with modern design."""
 
     BINDINGS = [
         Binding("escape", "cancel", "Cancel"),
@@ -34,33 +35,30 @@ class TaskForm(ModalScreen):
         self._status = "todo"
 
     def compose(self):
-        yield Static("━" * 40, id="form-header-deco")
-        yield Static("  NEW TASK  " if not self.is_edit else "  EDIT TASK  ", id="form-title")
-        yield Static("━" * 40, id="form-footer-deco")
-        with Static(id="form-container"):
+        title = "NEW TASK" if not self.is_edit else "EDIT TASK"
+        with Container(id="form-container"):
+            yield Static(title, id="form-title")
+            yield Static("─" * 30, id="form-divider")
             yield Static("Description:", id="label-desc")
             yield TextArea(
                 id="input-description",
                 placeholder="Enter task description...",
-                show_line_numbers=False,
-                language=None,
             )
             yield Static("Link (optional):", id="label-link")
             yield TextArea(
                 id="input-link",
                 placeholder="https://...",
-                show_line_numbers=False,
-                language=None,
             )
-            with Static(id="row-priority"):
-                yield Static("Priority:", id="label-priority")
-                yield Select(PRIORITY_OPTIONS, id="select-priority")
-            with Static(id="row-status"):
-                yield Static("Status:", id="label-status")
-                yield Select(STATUS_OPTIONS, id="select-status")
+            with Horizontal(id="form-row-select"):
+                with Vertical():
+                    yield Static("Priority:")
+                    yield Select(PRIORITY_OPTIONS, id="select-priority")
+                with Vertical():
+                    yield Static("Status:")
+                    yield Select(STATUS_OPTIONS, id="select-status")
             yield Label("", id="form-error")
-            with Static(id="button-row"):
-                yield Button("  Save  ", id="btn-save", variant="primary")
+            with Horizontal(id="form-buttons"):
+                yield Button("Save", id="btn-save", variant="primary")
                 yield Button("Cancel", id="btn-cancel", variant="default")
 
     def on_mount(self):
